@@ -1,0 +1,109 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+body {
+  background-color: #ebebee;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 60px;
+  padding: 0px;
+  box-sizing: border-box;
+  margin: 0px;
+  font-family: "Roboto", sans-serif;
+}
+section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* texte qui bouge avec la souris*/
+
+.gonMove {
+  width: fit-content;
+  height: 30px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#movingText {
+  margin: 0px;
+  font-size: 40px;
+  transition: 0.1s;
+  text-decoration: underline;
+  transition: transform 0.1s ease;
+  transform-style: preserve-3d;
+}
+
+/* image sur hover */
+
+#imageAppearingDiv {
+  width: 100%;
+  background-color: black;
+  color: white;
+  width: fit-content;
+}
+#imageAppearingText {
+  font-size: 50px;
+  cursor: default;
+}
+.appearingPlaceholderImg {
+  width: 150px;
+  height: 200px;
+  position: absolute;
+  z-index: 3;
+  transition: 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.appearingPlaceholderImg {
+  width: 150px;
+  height: 200px;
+  position: fixed;
+  z-index: 3;
+  pointer-events: none;
+
+  opacity: 0;
+  transform: translate(0, 0) scale(0.95);
+
+  transition:
+    opacity 0.1s ease,
+    transform 0.1s all;
+
+  border-radius: 12px;
+}
+
+.appearingPlaceholderImg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* roulement texte hover */
+
+.roll {
+  position: relative;
+  display: inline-block;
+  height: 24px;
+  overflow: hidden;
+  cursor: default;
+}
+
+.roll .text {
+  display: block;
+  transition: transform 0.4s ease;
+  margin: 0px;
+}
+
+.text-bottom {
+  position: absolute;
+  top: 100%;
+  left: 0;
+}
+
+.roll:hover .text-top {
+  transform: translateY(-100%);
+}
+
+.roll:hover .text-bottom {
+  transform: translateY(-100%);
+}
